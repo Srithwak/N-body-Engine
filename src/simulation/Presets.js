@@ -1,6 +1,7 @@
 import { G } from '../physics/constants.js';
 import { orbitalVelocity } from '../utils/physics.js';
-import { createStar, createPlanet, createAsteroid, createBlackHole, resetIdCounter } from './BodyFactory.js';
+import { createStar, createPlanet, createAsteroid, createBlackHole, createMoon, resetIdCounter } from './BodyFactory.js';
+import nasaData from '../data/nasa_data.json';
 
 // ─── helpers ───────────────────────────────────────────────────────
 
@@ -465,10 +466,63 @@ export function blackHoleSystem() {
 }
 
 // ═══════════════════════════════════════════════════════════════════
+//  PRESET 5 — Real Solar System (NASA JPL Horizons Data)
+//  Uses actual ephemeris state vectors fetched from NASA's JPL
+//  Horizons system. Positions and velocities are real-world data
+//  for the current epoch.
+// ═══════════════════════════════════════════════════════════════════
+
+export function realSolarSystem() {
+  resetIdCounter();
+  const bodies = [];
+
+  if (!nasaData || !nasaData.bodies || nasaData.bodies.length === 0) {
+    console.warn('NASA data not available — falling back to standard solar system.');
+    return solarSystem();
+  }
+
+  for (const entry of nasaData.bodies) {
+    const params = {
+      mass:  entry.mass,
+      px:    entry.position.x,
+      py:    entry.position.y,
+      pz:    entry.position.z,
+      vx:    entry.velocity.x,
+      vy:    entry.velocity.y,
+      vz:    entry.velocity.z,
+      color: entry.color,
+    };
+
+    switch (entry.type) {
+      case 'star':
+        bodies.push(createStar({
+          ...params,
+          temperature: entry.temperature || 5778,
+        }));
+        break;
+      case 'planet':
+        bodies.push(createPlanet(params));
+        break;
+      case 'moon':
+        bodies.push(createMoon(params));
+        break;
+      case 'asteroid':
+        bodies.push(createAsteroid(params));
+        break;
+      default:
+        bodies.push(createPlanet(params));
+    }
+  }
+
+  return bodies;
+}
+
+// ═══════════════════════════════════════════════════════════════════
 
 export const PRESETS = {
   solarSystem,
   binaryStars,
   randomCluster,
   blackHoleSystem,
+  realSolarSystem,
 };
