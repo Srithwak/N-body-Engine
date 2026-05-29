@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GraviSim 3D — N-Body Gravity Simulator</title>
+  <meta name="description" content="Interactive 3D N-body gravity simulator with realistic Newtonian physics, collisions, and stunning visuals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/ui/styles.css">
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- HUD Overlay -->
+  <div id="hud">
+    <div id="hud-stats">
+      <span id="hud-fps">60 FPS</span>
+      <span id="hud-bodies">Bodies: 0</span>
+      <span id="hud-time">T: 0.000 yr</span>
+    </div>
+  </div>
+
+  <!-- Time Controls -->
+  <div id="time-controls">
+    <button id="btn-slower" title="Slow Down">⏪</button>
+    <button id="btn-pause" title="Pause/Play">⏸</button>
+    <button id="btn-faster" title="Speed Up">⏩</button>
+    <span id="time-scale-display">1.0×</span>
+  </div>
+
+  <!-- Control Panel -->
+  <div id="control-panel">
+    <div id="panel-header">
+      <h2>GraviSim 3D</h2>
+      <button id="panel-toggle" title="Toggle Panel">◀</button>
+    </div>
+    <div id="panel-content">
+      <div class="panel-section">
+        <h3>Scenarios</h3>
+        <div class="preset-grid">
+          <button class="preset-btn" data-preset="solarSystem">☀️ Solar System</button>
+          <button class="preset-btn" data-preset="binaryStars">⭐ Binary Stars</button>
+          <button class="preset-btn" data-preset="randomCluster">🌌 Random Cluster</button>
+          <button class="preset-btn" data-preset="blackHoleSystem">🕳️ Black Hole</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>Settings</h3>
+        <label class="setting-row">
+          <span>Show Trails</span>
+          <input type="checkbox" id="setting-trails" checked>
+        </label>
+        <label class="setting-row">
+          <span>Trail Length</span>
+          <input type="range" id="setting-trail-length" min="50" max="500" value="200">
+        </label>
+        <label class="setting-row">
+          <span>Star Glow</span>
+          <input type="range" id="setting-glow" min="0" max="100" value="70">
+        </label>
+      </div>
+
+      <div class="panel-section" id="body-info" style="display:none;">
+        <h3>Selected Body</h3>
+        <div class="info-grid">
+          <span class="info-label">Type</span><span id="info-type">—</span>
+          <span class="info-label">Mass</span><span id="info-mass">—</span>
+          <span class="info-label">Velocity</span><span id="info-velocity">—</span>
+          <span class="info-label">Position</span><span id="info-position">—</span>
+        </div>
+        <button id="btn-follow" class="action-btn">📍 Follow</button>
+        <button id="btn-deselect" class="action-btn secondary">✕ Deselect</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="panel-open-btn" class="panel-toggle-floating" title="Open Panel">▶</button>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
